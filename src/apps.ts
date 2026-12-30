@@ -413,7 +413,7 @@ function check(db: DatabaseSync, untouched: CheckedOperation[] = []): CheckedOpe
   return operations;
 }
 
-interface CheckedOperation {
+export interface CheckedOperation {
   name: string;
   sql: string;
   tool?: 'query' | 'mutate';
@@ -422,7 +422,7 @@ interface CheckedOperation {
   error?: string;
 }
 
-function checkOperations(db: DatabaseSync): CheckedOperation[] {
+export function checkOperations(db: DatabaseSync): CheckedOperation[] {
   return db.prepare('select name, sql from _operations order by name').all().map((row) => {
     const { name, sql } = row as { name: string; sql: string };
     try {
@@ -453,7 +453,7 @@ function addVersion(
     .run(version, at, note, sql, ops);
 }
 
-function latestVersion(db: DatabaseSync): { version: number; at: string; note: string } {
+export function latestVersion(db: DatabaseSync): { version: number; at: string; note: string } {
   return db.prepare('select version, at, note from _versions order by version desc limit 1').get() as never;
 }
 
@@ -473,11 +473,11 @@ function transaction<T>(db: DatabaseSync, end: 'commit' | 'rollback', work: () =
   }
 }
 
-function open(path: string, options: DatabaseSyncOptions = {}): DatabaseSync {
+export function open(path: string, options: DatabaseSyncOptions = {}): DatabaseSync {
   return new DatabaseSync(path, { timeout: 5000, defensive: true, ...options });
 }
 
-function snapshotVersions(dir: string): number[] {
+export function snapshotVersions(dir: string): number[] {
   try {
     return [...Deno.readDirSync(dir)].map((file) => parseInt(file.name)).sort((a, b) => a - b);
   } catch (error) {

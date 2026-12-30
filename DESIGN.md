@@ -19,9 +19,9 @@ and the backup API), and a permission sandbox built in. Python would need a web 
 What Python does better is stopping a runaway query: its `sqlite3` has a progress handler and Deno's has none.
 The systemd watchdog covers that (see "What can go wrong").
 
-**Its own private repo, pinned as a submodule**, like gameofkings, bible and ikonic. The code has its own
-tests and its own pace, and `infra/` stays units, Caddy snippets and scripts. The cost is a second commit to
-deploy a change.
+**Its own repo, pinned as a submodule**, like gameofkings, bible and ikonic. The code has its own tests and
+its own pace, and `infra/` stays units, Caddy snippets and scripts. The cost is a second commit to deploy a
+change.
 
 **Litestream at the `infra/` level.** One process already replicates every database on the host, and a second
 would cost another ~20 MB on a machine that swaps. Litestream can watch a directory, so a new app is

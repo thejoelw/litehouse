@@ -1,5 +1,6 @@
 {
   "tasks": {
+    "status": "deno run --allow-read src/status.ts",
     "check": "deno check src/ test/",
     "test": "deno test --allow-all --parallel",
     "ok": "deno fmt --check && deno lint && deno task check && deno task test"

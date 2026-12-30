@@ -103,6 +103,15 @@ The unit, the Caddy site and the Litestream entry are in `infra/services/`. Ever
 `curl http://127.0.0.1:8789/healthz` says whether it is up. `journalctl --unit=litehouse` shows migrations,
 restores, and failures, but no contents and no keys.
 
+### Seeing what is there
+
+```sh
+/root/infra/services/litehouse/status.sh         # or with the name of one app
+```
+
+It lists each app's size, version, tables with their row counts, and operations. It only reads, straight from
+the files, so it also works while the server is down.
+
 ### Keys
 
 Both are in `/etc/infra/litehouse.env`, at least 32 characters each and different. To make them:
